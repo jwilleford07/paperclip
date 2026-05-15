@@ -1,0 +1,139 @@
+<section id="book" class="booking-section" aria-labelledby="booking-heading">
+  <div class="booking-intro">
+    <p class="eyebrow">Now booking LA, Long Beach, and OC</p>
+    <h2 id="booking-heading">Check your date or reserve standard service.</h2>
+    <p>
+      Send the event basics and Full Proof will confirm availability, recommend the right setup,
+      and keep the next step clear. If you already know you need bar service, you can reserve the
+      date now and finalize the menu later.
+    </p>
+    <div class="booking-actions" aria-label="Booking contact options">
+      <a class="button solid" href="#event-inquiry">Fill out the event form</a>
+      <a class="button outline" href="tel:+15624448030">Call or text (562) 444-8030</a>
+      <a class="button outline" href="mailto:joe@fullproofbartending.com?subject=Full%20Proof%20event%20inquiry">Email Joe</a>
+      <a class="button solid" href="PASTE_STRIPE_OR_SQUARE_DEPOSIT_LINK_HERE">Reserve standard service</a>
+    </div>
+  </div>
+
+  <form
+    id="event-inquiry"
+    class="inquiry-form"
+    name="full-proof-event-inquiry"
+    method="POST"
+    action="/success/"
+    data-netlify="true"
+    netlify-honeypot="bot-field"
+  >
+    <input type="hidden" name="form-name" value="full-proof-event-inquiry" />
+    <p class="hidden" style="display: none;">
+      <label>Do not fill this out if you are human: <input name="bot-field" /></label>
+    </p>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="name">Name</label>
+        <input type="text" id="name" name="name" autocomplete="name" required />
+      </div>
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" autocomplete="email" required />
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="phone">Phone</label>
+        <input type="tel" id="phone" name="phone" autocomplete="tel" required />
+      </div>
+      <div class="form-group">
+        <label for="contact-preference">Preferred contact method</label>
+        <select id="contact-preference" name="contact_preference" required>
+          <option value="" disabled selected>Select one</option>
+          <option value="Text">Text</option>
+          <option value="Call">Call</option>
+          <option value="Email">Email</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="date">Event date</label>
+        <input type="date" id="date" name="event_date" required />
+      </div>
+      <div class="form-group">
+        <label for="service-window">Service window</label>
+        <input type="text" id="service-window" name="service_window" placeholder="Example: 5-9 PM" required />
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="location">Location / venue</label>
+        <input type="text" id="location" name="location" autocomplete="street-address" required />
+      </div>
+      <div class="form-group">
+        <label for="guests">Guest count</label>
+        <input type="number" id="guests" name="guest_count" min="1" required />
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="type">Event type</label>
+        <select id="type" name="event_type" required>
+          <option value="" disabled selected>Select event type</option>
+          <option value="Wedding">Wedding</option>
+          <option value="Private Event">Private event</option>
+          <option value="Brand Event">Brand event</option>
+          <option value="Corporate Event">Corporate event</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="booking-intent">Where are you in the process?</label>
+        <select id="booking-intent" name="booking_intent" required>
+          <option value="" disabled selected>Select one</option>
+          <option value="Checking availability">Checking availability</option>
+          <option value="Ready for quote">Ready for a quote</option>
+          <option value="Ready to reserve">Ready to reserve the date</option>
+          <option value="Planner or vendor inquiry">Planner or vendor inquiry</option>
+        </select>
+      </div>
+    </div>
+
+    <fieldset class="form-group">
+      <legend>What are you interested in?</legend>
+      <label><input type="checkbox" name="interest" value="Standard bar service" /> Standard bar service</label>
+      <label><input type="checkbox" name="interest" value="Full mobile bar setup" /> Full mobile bar setup</label>
+      <label><input type="checkbox" name="interest" value="Signature cocktails" /> Signature cocktails</label>
+      <label><input type="checkbox" name="interest" value="Clear ice upgrades" /> Clear ice upgrades</label>
+      <label><input type="checkbox" name="interest" value="Extra bartender" /> Extra bartender</label>
+      <label><input type="checkbox" name="interest" value="Custom menu cards" /> Custom menu cards</label>
+    </fieldset>
+
+    <div class="form-group">
+      <label for="notes">Anything else Joe should know?</label>
+      <textarea
+        id="notes"
+        name="notes"
+        rows="4"
+        placeholder="Tell us about the event, drinks you like, venue details, or the kind of bar experience you want."
+      ></textarea>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="source">How did you hear about Full Proof?</label>
+        <input type="text" id="source" name="source" placeholder="Google, Instagram, referral, planner, venue..." />
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="button solid">Send event details</button>
+      <p class="form-note">
+        If your event is within the next 14 days, submit the form and text (562) 444-8030.
+      </p>
+    </div>
+  </form>
+</section>
